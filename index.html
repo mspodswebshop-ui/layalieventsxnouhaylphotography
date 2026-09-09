@@ -1189,6 +1189,8 @@ function applyLang(lang){
 document.querySelectorAll('.lang-switch button').forEach(b=>{
   b.addEventListener('click', ()=> applyLang(b.dataset.lang));
 });
+/* the JSON block is the source of truth: apply it over the markup's fallback text */
+applyLang(currentLang);
 
 /* ---------- scroll reveal ---------- */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
